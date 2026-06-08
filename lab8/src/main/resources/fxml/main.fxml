@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.lab8.ui.MainController"
+      spacing="10" styleClass="root-pane">
+  <padding><Insets top="12" right="14" bottom="12" left="14"/></padding>
+
+  <!-- ── Заголовок ─────────────────────────────────────── -->
+  <Label text="🎙️  Групповой звонок — Конференция" styleClass="title-label"/>
+
+  <!-- ── Настройки ─────────────────────────────────────── -->
+  <TitledPane text="⚙ Настройки узла" collapsible="false" styleClass="section-pane">
+    <GridPane hgap="10" vgap="8">
+      <padding><Insets top="8" right="8" bottom="8" left="8"/></padding>
+
+      <Label text="Никнейм:"      GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+      <TextField fx:id="nicknameField" promptText="Ваше имя"
+                 GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="160"/>
+
+      <Label text="TCP/UDP порт:" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+      <TextField fx:id="localPortField" promptText="9000"
+                 GridPane.columnIndex="3" GridPane.rowIndex="0" prefWidth="90"/>
+
+      <Label text="Комната:"      GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+      <TextField fx:id="roomNameField" promptText="Название конференции"
+                 GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="160"/>
+
+      <HBox spacing="8" GridPane.columnIndex="0" GridPane.rowIndex="2"
+            GridPane.columnSpan="4">
+        <Button text="▶  Запустить сеть"    onAction="#onStartListening"  styleClass="btn-green"/>
+        <Button text="⏹  Остановить сеть"   onAction="#onStopListening"   styleClass="btn-gray"/>
+        <Button fx:id="startServerBtn"
+                text="🏠  Создать конференцию" onAction="#onCreateConference" styleClass="btn-blue" disable="true"/>
+      </HBox>
+    </GridPane>
+  </TitledPane>
+
+  <!-- ── Основная рабочая область ──────────────────────── -->
+  <HBox spacing="10" VBox.vgrow="ALWAYS">
+
+    <!-- Левая колонка: обнаруженные пиры -->
+    <VBox spacing="6" prefWidth="240" minWidth="200">
+      <Label text="🌐 Узлы в сети" styleClass="section-label"/>
+      <ListView fx:id="peersListView" VBox.vgrow="ALWAYS" styleClass="peers-list"/>
+      <Button fx:id="joinBtn" text="📞 Войти в конференцию"
+              onAction="#onJoinConference" styleClass="btn-blue" disable="true"
+              maxWidth="Infinity"/>
+    </VBox>
+
+    <!-- Правая колонка: участники конференции + лог -->
+    <VBox spacing="6" HBox.hgrow="ALWAYS">
+
+      <!-- Статус конференции -->
+      <Label fx:id="confStatusLabel" text="⭕ Не в конференции" styleClass="conf-status"/>
+
+      <!-- Участники -->
+      <Label text="👥 Участники конференции" styleClass="section-label"/>
+      <ListView fx:id="membersListView" prefHeight="130" styleClass="members-list"/>
+
+      <!-- PTT -->
+      <HBox spacing="14" alignment="CENTER_LEFT">
+        <Button fx:id="pttButton"
+                text="🎤 Push-to-Talk (держать)" disable="true"
+                styleClass="btn-ptt" prefWidth="230" prefHeight="44"/>
+        <Label fx:id="pttLabel" text="🎤 Push-to-Talk" styleClass="ptt-hint"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="leaveBtn" text="📵 Покинуть / Завершить"
+                onAction="#onLeave" styleClass="btn-red" disable="true"/>
+      </HBox>
+
+      <!-- Лог -->
+      <Label text="📋 Журнал событий" styleClass="section-label"/>
+      <TextArea fx:id="statusArea" editable="false" VBox.vgrow="ALWAYS"
+                styleClass="log-area" wrapText="true"/>
+    </VBox>
+  </HBox>
+</VBox>

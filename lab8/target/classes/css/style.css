@@ -1,0 +1,107 @@
+/* ── root ─────────────────────────────────────────────── */
+.root-pane {
+    -fx-background-color: #f0f4f8;
+    -fx-font-family: "Segoe UI", "SF Pro Display", "Helvetica Neue", sans-serif;
+    -fx-font-size: 13px;
+}
+
+/* ── titles ───────────────────────────────────────────── */
+.title-label {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1a237e;
+}
+
+.section-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #455a64;
+    -fx-padding: 4 0 0 0;
+}
+
+.section-pane > .title {
+    -fx-font-weight: bold;
+    -fx-text-fill: #37474f;
+}
+
+/* ── conf status ──────────────────────────────────────── */
+.conf-status {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1b5e20;
+    -fx-background-color: #e8f5e9;
+    -fx-padding: 6 12 6 12;
+    -fx-background-radius: 6;
+}
+
+/* ── lists ────────────────────────────────────────────── */
+.peers-list, .members-list {
+    -fx-background-color: white;
+    -fx-border-color: #cfd8dc;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.log-area {
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 12px;
+    -fx-background-color: #1e2a38;
+    -fx-text-fill: #a5d6a7;
+    -fx-control-inner-background: #1e2a38;
+    -fx-border-color: #37474f;
+    -fx-border-radius: 6;
+}
+
+/* ── buttons ──────────────────────────────────────────── */
+.btn-green {
+    -fx-background-color: #388e3c;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+.btn-green:hover  { -fx-background-color: #2e7d32; }
+
+.btn-blue {
+    -fx-background-color: #1565c0;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+.btn-blue:hover   { -fx-background-color: #0d47a1; }
+
+.btn-red {
+    -fx-background-color: #c62828;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+.btn-red:hover    { -fx-background-color: #b71c1c; }
+
+.btn-gray {
+    -fx-background-color: #546e7a;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+.btn-gray:hover   { -fx-background-color: #455a64; }
+
+.btn-ptt {
+    -fx-background-color: #00796b;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+.btn-ptt:pressed  { -fx-background-color: #e53935; }
+.btn-ptt:disabled { -fx-background-color: #b0bec5; -fx-text-fill: #78909c; }
+
+.ptt-hint {
+    -fx-font-size: 12px;
+    -fx-text-fill: #78909c;
+    -fx-font-style: italic;
+}
